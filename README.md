@@ -1,0 +1,2 @@
+# Online Project Marketplace
+The Online Project Marketplace is a centralized digital ecosystem designed to revolutionize how students access and share academic projects. This platform addresses the critical challenge students face in finding quality reference projects by creating a collaborative space where project owners (peers, alumni, educators) can upload ready-made projects, and students can explore, download, and learn from diverse academic work across multiple domains.
