@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Project Marketplace - Connect, Learn, Collaborate</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+     
+    <header class="header">
+        <nav class="nav-container">
+            <a href="#" class="logo">ProjectWorld</a>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li class="auth-buttons">
+                    <button class="btn btn-login" onclick="showLoginModal()">Log In</button>
+                    <button class="btn btn-signup" onclick="showSignupModal()">Sign Up</button>
+                </li>
+                <li class="user-menu" style="display: none;">
+                    <div class="user-profile">
+                        <img src="https://via.placeholder.com/32x32/667eea/ffffff?text=U" alt="User" class="user-avatar">
+                        <span class="user-name">User</span>
+                        <div class="user-dropdown">
+                            <a href="#" onclick="showUserDashboard()">Dashboard</a>
+                            <a href="#" onclick="showUserProfile()">Profile</a>
+                            <a href="#" onclick="showUserApplications()">My Applications</a>
+                            <a href="#" onclick="showUserProjects()">My Projects</a>
+                            <a href="#" onclick="logout()">Logout</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Online Project Marketplace</h1>
+            <p>Where students discover real-world projects and project owners find talented collaborators. Bridge the gap between learning and doing.</p>
+            <div class="cta-buttons">
+                <a href="#projects" class="btn btn-primary">Browse Projects</a>
+                <a href="#contact" class="btn btn-secondary">Join as Owner</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="section-header">
+            <h2>About Our Platform</h2>
+            <p>Connecting ambitious students with real-world projects to accelerate learning and career growth</p>
+        </div>
+        
+        <div class="about-grid">
+            <div class="about-card">
+                <h3>🎯 Our Mission</h3>
+                <p>To create a dynamic ecosystem where students gain practical experience through real-world projects while helping project owners bring their ideas to life. We believe in learning by doing, not just studying.</p>
+            </div>
+            
+            <div class="about-card">
+                <h3>🚀 For Students</h3>
+                <p>Access hundreds of mini-projects across Web Development, IoT, Data Science, Mobile Apps, and more. Build your portfolio, enhance your resume, and connect with industry professionals while earning recognition for your contributions.</p>
+            </div>
+            
+            <div class="about-card">
+                <h3>💼 For Project Owners</h3>
+                <p>Find motivated students eager to work on your projects. Whether you're a startup needing a prototype, a researcher requiring data analysis, or an entrepreneur with an innovative idea, our platform connects you with skilled collaborators.</p>
+            </div>
+            
+            <div class="about-card">
+                <h3>🤝 Why Choose Us</h3>
+                <p>We prioritize trust, transparency, and meaningful collaboration. Our platform features robust project tracking, secure communication channels, and a comprehensive feedback system that benefits both students and project owners.</p>
+            </div>
+            
+            <div class="about-card">
+                <h3>📈 Skill Development</h3>
+                <p>Every project is an opportunity to learn new technologies, work with different teams, and solve unique challenges. Students build technical skills while developing crucial soft skills like communication, time management, and problem-solving.</p>
+            </div>
+            
+            <div class="about-card">
+                <h3>🌟 Success Stories</h3>
+                <p>Our platform has facilitated over 500+ successful project collaborations, helping students land internships and jobs while enabling project owners to achieve their goals with innovative solutions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section projects-bg">
+        <div class="section-header">
+            <h2>Available Projects</h2>
+            <p>Discover exciting projects across various technologies and domains</p>
+        </div>
+        
+        <!-- Search Bar -->
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="projectSearch" placeholder="Search projects by title, technology, or description..." class="search-input">
+                <button class="search-btn" onclick="performSearch()">
+                    <span class="search-icon">🔍</span>
+                </button>
+            </div>
+            <div class="search-filters">
+                <select id="difficultyFilter" class="filter-select" onchange="performSearch()">
+                    <option value="">All Difficulties</option>
+                    <option value="🟢 Beginner">Beginner</option>
+                    <option value="🟡 Intermediate">Intermediate</option>
+                    <option value="🔴 Advanced">Advanced</option>
+                </select>
+                <select id="technologyFilter" class="filter-select" onchange="performSearch()">
+                    <option value="">All Technologies</option>
+                    <option value="React">React</option>
+                    <option value="Python">Python</option>
+                    <option value="Node.js">Node.js</option>
+                    <option value="Flutter">Flutter</option>
+                    <option value="Arduino">Arduino</option>
+                    <option value="TensorFlow">TensorFlow</option>
+                    <option value="Angular">Angular</option>
+                    <option value="Vue.js">Vue.js</option>
+                    <option value="Django">Django</option>
+                    <option value="MongoDB">MongoDB</option>
+                    <option value="PostgreSQL">PostgreSQL</option>
+                </select>
+                <button class="clear-filters-btn" onclick="clearFilters()">Clear Filters</button>
+            </div>
+        </div>
+        
+        <div class="filter-tabs">
+            <div class="filter-tab active">All Projects</div>
+            <div class="filter-tab">Web Development</div>
+            <div class="filter-tab">Mobile Apps</div>
+            <div class="filter-tab">Data Science</div>
+            <div class="filter-tab">IoT</div>
+            <div class="filter-tab">AI/ML</div>
+        </div>
+        
+        <!-- Search Results Info -->
+        <div class="search-results-info" id="searchResultsInfo" style="display: none;">
+            <p id="resultsCount"></p>
+        </div>
+        
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-category">Web Development</div>
+                    <div class="project-title">E-commerce Dashboard</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Build a responsive admin dashboard for an e-commerce platform with real-time analytics, inventory management, and user administration features.</p>
+                    <div class="project-tags">
+                        <span class="tag">React</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">MongoDB</span>
+                        <span class="tag">Chart.js</span>
+                    </div>
+                    <div class="project-footer">
+                        <span class="project-difficulty">🟡 Intermediate</span>
+                        <div class="project-actions">
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Apply Now</button>
+                            <button class="btn btn-download" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showDownloadModal('E-commerce Dashboard', 'Web Development')">
+                                📥 Download Code
+                            </button>
+                            <button class="btn btn-details" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showProjectDetails('E-commerce Dashboard', 'Web Development', '🟡 Intermediate')">
+                                📋 View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-category">Data Science</div>
+                    <div class="project-title">Sales Prediction Model</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Develop a machine learning model to predict sales trends for a retail company using historical data and seasonal patterns.</p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Pandas</span>
+                        <span class="tag">Scikit-learn</span>
+                        <span class="tag">Jupyter</span>
+                    </div>
+                    <div class="project-footer">
+                        <span class="project-difficulty">🟡 Intermediate</span>
+                        <div class="project-actions">
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Apply Now</button>
+                            <button class="btn btn-download" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showDownloadModal('Sales Prediction Model', 'Data Science')">
+                                📥 Download Code
+                            </button>
+                            <button class="btn btn-details" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showProjectDetails('Sales Prediction Model', 'Data Science', '🟡 Intermediate')">
+                                📋 View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-category">Mobile App</div>
+                    <div class="project-title">Fitness Tracking App</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Create a cross-platform mobile app for fitness tracking with workout logging, progress visualization, and social sharing features.</p>
+                    <div class="project-tags">
+                        <span class="tag">React Native</span>
+                        <span class="tag">Firebase</span>
+                        <span class="tag">Redux</span>
+                        <span class="tag">Maps API</span>
+                    </div>
+                    <div class="project-footer">
+                        <span class="project-difficulty">🟢 Beginner</span>
+                        <div class="project-actions">
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Apply Now</button>
+                            <button class="btn btn-download" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showDownloadModal('Fitness Tracking App', 'Mobile App')">
+                                📥 Download Code
+                            </button>
+                            <button class="btn btn-details" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showProjectDetails('Fitness Tracking App', 'Mobile App', '🟢 Beginner')">
+                                📋 View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-category">IoT</div>
+                    <div class="project-title">Smart Home System</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Design an IoT-based smart home automation system with sensor integration, mobile control, and energy monitoring capabilities.</p>
+                    <div class="project-tags">
+                        <span class="tag">Arduino</span>
+                        <span class="tag">Raspberry Pi</span>
+                        <span class="tag">WiFi</span>
+                        <span class="tag">Mobile App</span>
+                    </div>
+                    <div class="project-footer">
+                        <span class="project-difficulty">🟢 Beginner</span>
+                        <div class="project-actions">
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Apply Now</button>
+                            <button class="btn btn-download" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showDownloadModal('Smart Home System', 'IoT')">
+                                📥 Download Code
+                            </button>
+                            <button class="btn btn-details" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showProjectDetails('Smart Home System', 'IoT', '🟡 Intermediate')">
+                                📋 View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-category">AI/ML</div>
+                    <div class="project-title">Chatbot Development</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Create an intelligent chatbot using natural language processing and machine learning algorithms for customer service automation.</p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">NLP</span>
+                        <span class="tag">TensorFlow</span>
+                        <span class="tag">Flask</span>
+                    </div>
+                    <div class="project-footer">
+                        <span class="project-difficulty">🟡 Intermediate</span>
+                        <div class="project-actions">
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Apply Now</button>
+                            <button class="btn btn-download" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showDownloadModal('Chatbot Development', 'AI/ML')">
+                                📥 Download Code
+                            </button>
+                            <button class="btn btn-details" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showProjectDetails('AI Chatbot', 'AI/ML', '🟡 Intermediate')">
+                                📋 View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-category">Web Development</div>
+                    <div class="project-title">Social Media Platform</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Build a social networking platform with user profiles, posts, comments, and real-time messaging features.</p>
+                    <div class="project-tags">
+                        <span class="tag">React</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">Socket.io</span>
+                        <span class="tag">MongoDB</span>
+                    </div>
+                    <div class="project-footer">
+                        <span class="project-difficulty">🔴 Advanced</span>
+                        <div class="project-actions">
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Apply Now</button>
+                            <button class="btn btn-download" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showDownloadModal('Social Media Platform', 'Web Development')">
+                                📥 Download Code
+                            </button>
+                            <button class="btn btn-details" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showProjectDetails('Social Media Platform', 'Web Development', '🔴 Advanced')">
+                                📋 View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Project Cards -->
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-category">Web Development</div>
+                    <div class="project-title">Task Management System</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Create a collaborative task management platform with drag-and-drop functionality, team collaboration, and progress tracking.</p>
+                    <div class="project-tags">
+                        <span class="tag">Angular</span>
+                        <span class="tag">Spring Boot</span>
+                        <span class="tag">MySQL</span>
+                        <span class="tag">WebSocket</span>
+                    </div>
+                    <div class="project-footer">
+                        <span class="project-difficulty">🟡 Intermediate</span>
+                        <div class="project-actions">
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Apply Now</button>
+                            <button class="btn btn-download" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showDownloadModal('Task Management System', 'Web Development')">
+                                📥 Download Code
+                            </button>
+                            <button class="btn btn-details" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showProjectDetails('Task Management System', 'Web Development', '🟡 Intermediate')">
+                                📋 View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-category">Mobile App</div>
+                    <div class="project-title">Food Delivery App</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Develop a food delivery application with real-time order tracking, payment integration, and restaurant management features.</p>
+                    <div class="project-tags">
+                        <span class="tag">Flutter</span>
+                        <span class="tag">Dart</span>
+                        <span class="tag">Firebase</span>
+                        <span class="tag">Stripe API</span>
+                    </div>
+                    <div class="project-footer">
+                        <span class="project-difficulty">🟡 Intermediate</span>
+                        <div class="project-actions">
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Apply Now</button>
+                            <button class="btn btn-download" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showDownloadModal('Food Delivery App', 'Mobile App')">
+                                📥 Download Code
+                            </button>
+                            <button class="btn btn-details" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showProjectDetails('Food Delivery App', 'Mobile App', '🟡 Intermediate')">
+                                📋 View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-category">Data Science</div>
+                    <div class="project-title">Stock Market Analyzer</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Build a comprehensive stock market analysis tool with technical indicators, sentiment analysis, and portfolio optimization.</p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">NumPy</span>
+                        <span class="tag">Matplotlib</span>
+                        <span class="tag">Yahoo Finance</span>
+                    </div>
+                    <div class="project-footer">
+                        <span class="project-difficulty">🔴 Advanced</span>
+                        <div class="project-actions">
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Apply Now</button>
+                            <button class="btn btn-download" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showDownloadModal('Stock Market Analyzer', 'Data Science')">
+                                📥 Download Code
+                            </button>
+                            <button class="btn btn-details" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showProjectDetails('Stock Market Analyzer', 'Data Science', '🔴 Advanced')">
+                                📋 View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-category">IoT</div>
+                    <div class="project-title">Weather Station</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Create a DIY weather station with multiple sensors, data logging, and web dashboard for real-time weather monitoring.</p>
+                    <div class="project-tags">
+                        <span class="tag">ESP32</span>
+                        <span class="tag">DHT22</span>
+                        <span class="tag">BMP280</span>
+                        <span class="tag">ThingSpeak</span>
+                    </div>
+                    <div class="project-footer">
+                        <span class="project-difficulty">🟢 Beginner</span>
+                        <div class="project-actions">
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Apply Now</button>
+                            <button class="btn btn-download" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showDownloadModal('Weather Station', 'IoT')">
+                                📥 Download Code
+                            </button>
+                            <button class="btn btn-details" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showProjectDetails('Weather Station', 'IoT', '🟢 Beginner')">
+                                📋 View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-category">AI/ML</div>
+                    <div class="project-title">Image Recognition System</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Develop an image recognition system using deep learning to classify objects, faces, and scenes in real-time.</p>
+                    <div class="project-tags">
+                        <span class="tag">TensorFlow</span>
+                        <span class="tag">OpenCV</span>
+                        <span class="tag">CNN</span>
+                        <span class="tag">Python</span>
+                    </div>
+                    <div class="project-footer">
+                        <span class="project-difficulty">🔴 Advanced</span>
+                        <div class="project-actions">
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Apply Now</button>
+                            <button class="btn btn-download" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showDownloadModal('Image Recognition System', 'AI/ML')">
+                                📥 Download Code
+                            </button>
+                            <button class="btn btn-details" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showProjectDetails('Image Recognition System', 'AI/ML', '🔴 Advanced')">
+                                📋 View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-category">Web Development</div>
+                    <div class="project-title">E-learning Platform</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Build a comprehensive e-learning platform with video streaming, quizzes, progress tracking, and certificate generation.</p>
+                    <div class="project-tags">
+                        <span class="tag">Django</span>
+                        <span class="tag">React</span>
+                        <span class="tag">AWS S3</span>
+                        <span class="tag">Stripe</span>
+                    </div>
+                    <div class="project-footer">
+                        <span class="project-difficulty">🟡 Intermediate</span>
+                        <div class="project-actions">
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Apply Now</button>
+                            <button class="btn btn-download" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showDownloadModal('E-learning Platform', 'Web Development')">
+                                📥 Download Code
+                            </button>
+                            <button class="btn btn-details" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showProjectDetails('E-learning Platform', 'Web Development', '🟡 Intermediate')">
+                                📋 View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-category">Mobile App</div>
+                    <div class="project-title">Language Learning App</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Create an interactive language learning app with speech recognition, gamification, and personalized learning paths.</p>
+                    <div class="project-tags">
+                        <span class="tag">Swift</span>
+                        <span class="tag">Kotlin</span>
+                        <span class="tag">Core ML</span>
+                        <span class="tag">Firebase</span>
+                    </div>
+                    <div class="project-footer">
+                        <span class="project-difficulty">🟡 Intermediate</span>
+                        <div class="project-actions">
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Apply Now</button>
+                            <button class="btn btn-download" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showDownloadModal('Language Learning App', 'Mobile App')">
+                                📥 Download Code
+                            </button>
+                            <button class="btn btn-details" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showProjectDetails('Language Learning App', 'Mobile App', '🟡 Intermediate')">
+                                📋 View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-category">Data Science</div>
+                    <div class="project-title">Customer Segmentation</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Analyze customer data to create segmentation models for targeted marketing campaigns and personalized recommendations.</p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">K-means</span>
+                        <span class="tag">Tableau</span>
+                        <span class="tag">SQL</span>
+                    </div>
+                    <div class="project-footer">
+                        <span class="project-difficulty">🟡 Intermediate</span>
+                        <div class="project-actions">
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Apply Now</button>
+                            <button class="btn btn-download" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showDownloadModal('Customer Segmentation', 'Data Science')">
+                                📥 Download Code
+                            </button>
+                            <button class="btn btn-details" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showProjectDetails('Customer Segmentation', 'Data Science', '🟡 Intermediate')">
+                                📋 View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-category">IoT</div>
+                    <div class="project-title">Smart Garden System</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Design an automated garden monitoring system with soil sensors, automated watering, and plant health tracking.</p>
+                    <div class="project-tags">
+                        <span class="tag">Arduino</span>
+                        <span class="tag">Raspberry Pi</span>
+                        <span class="tag">MQTT</span>
+                        <span class="tag">Node-RED</span>
+                    </div>
+                    <div class="project-footer">
+                        <span class="project-difficulty">🟢 Beginner</span>
+                        <div class="project-actions">
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Apply Now</button>
+                            <button class="btn btn-download" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showDownloadModal('Smart Garden System', 'IoT')">
+                                📥 Download Code
+                            </button>
+                            <button class="btn btn-details" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showProjectDetails('Smart Garden System', 'IoT', '🟢 Beginner')">
+                                📋 View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-category">AI/ML</div>
+                    <div class="project-title">Recommendation Engine</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Build a recommendation system for e-commerce using collaborative filtering and content-based approaches.</p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Surprise</span>
+                        <span class="tag">Pandas</span>
+                        <span class="tag">Flask API</span>
+                    </div>
+                    <div class="project-footer">
+                        <span class="project-difficulty">🔴 Advanced</span>
+                        <div class="project-actions">
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Apply Now</button>
+                            <button class="btn btn-download" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showDownloadModal('Recommendation Engine', 'AI/ML')">
+                                📥 Download Code
+                            </button>
+                            <button class="btn btn-details" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showProjectDetails('Recommendation Engine', 'AI/ML', '🔴 Advanced')">
+                                📋 View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-category">Web Development</div>
+                    <div class="project-title">Real Estate Portal</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Create a comprehensive real estate platform with property listings, virtual tours, mortgage calculator, and agent management.</p>
+                    <div class="project-tags">
+                        <span class="tag">Vue.js</span>
+                        <span class="tag">Laravel</span>
+                        <span class="tag">MySQL</span>
+                        <span class="tag">Google Maps</span>
+                    </div>
+                    <div class="project-footer">
+                        <span class="project-difficulty">🟡 Intermediate</span>
+                        <div class="project-actions">
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Apply Now</button>
+                            <button class="btn btn-download" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showDownloadModal('Real Estate Portal', 'Web Development')">
+                                📥 Download Code
+                            </button>
+                            <button class="btn btn-details" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showProjectDetails('Real Estate Portal', 'Web Development', '🟡 Intermediate')">
+                                📋 View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-category">Mobile App</div>
+                    <div class="project-title">Event Management App</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Develop an event management application with ticket sales, event discovery, and social networking features.</p>
+                    <div class="project-tags">
+                        <span class="tag">React Native</span>
+                        <span class="tag">Firebase</span>
+                        <span class="tag">Stripe</span>
+                        <span class="tag">Push Notifications</span>
+                    </div>
+                    <div class="project-footer">
+                        <span class="project-difficulty">🟡 Intermediate</span>
+                        <div class="project-actions">
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Apply Now</button>
+                            <button class="btn btn-download" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showDownloadModal('Event Management App', 'Mobile App')">
+                                📥 Download Code
+                            </button>
+                            <button class="btn btn-details" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showProjectDetails('Event Management App', 'Mobile App', '🟡 Intermediate')">
+                                📋 View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-category">Data Science</div>
+                    <div class="project-title">Fraud Detection System</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Build a machine learning system to detect fraudulent transactions and activities in real-time financial data.</p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Scikit-learn</span>
+                        <span class="tag">Apache Spark</span>
+                        <span class="tag">Kafka</span>
+                    </div>
+                    <div class="project-footer">
+                        <span class="project-difficulty">🔴 Advanced</span>
+                        <div class="project-actions">
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Apply Now</button>
+                            <button class="btn btn-download" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showDownloadModal('Fraud Detection System', 'Data Science')">
+                                📥 Download Code
+                            </button>
+                            <button class="btn btn-details" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showProjectDetails('Fraud Detection System', 'Data Science', '🔴 Advanced')">
+                                📋 View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-category">IoT</div>
+                    <div class="project-title">Smart Parking System</div>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">Create an IoT-based smart parking system with real-time space detection, mobile app integration, and payment processing.</p>
+                    <div class="project-tags">
+                        <span class="tag">ESP32</span>
+                        <span class="tag">Ultrasonic Sensors</span>
+                        <span class="tag">LoRa</span>
+                        <span class="tag">Flutter</span>
+                    </div>
+                    <div class="project-footer">
+                        <span class="project-difficulty">🟡 Intermediate</span>
+                        <div class="project-actions">
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Apply Now</button>
+                            <button class="btn btn-download" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showDownloadModal('Smart Parking System', 'IoT')">
+                                📥 Download Code
+                            </button>
+                            <button class="btn btn-details" style="padding: 8px 16px; font-size: 0.9rem;" onclick="showProjectDetails('Smart Parking System', 'IoT', '🟡 Intermediate')">
+                                📋 View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+        <div class="section-header">
+            <h2>Our Services</h2>
+            <p>Comprehensive support for both students and project owners throughout their collaboration journey</p>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">📋</div>
+                <h3>Project Listing & Management</h3>
+                <p>Easy-to-use project upload system with detailed descriptions, requirements, and timeline management. Project owners can track progress and manage multiple projects simultaneously.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">🎓</div>
+                <h3>Student Application System</h3>
+                <p>Streamlined application process where students can showcase their skills, submit portfolios, and express interest in projects that match their expertise and learning goals.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">💬</div>
+                <h3>Real-time Collaboration</h3>
+                <p>Integrated communication tools including chat, video calls, file sharing, and project boards to facilitate seamless collaboration between students and project owners.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">📄</div>
+                <h3>Resume Building</h3>
+                <p>Automatic documentation of completed projects, skills gained, and achievements to help students build impressive resumes and portfolios that stand out to employers.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">⭐</div>
+                <h3>Feedback & Review System</h3>
+                <p>Comprehensive rating and review system that builds trust and credibility. Both students and project owners can rate each other, creating a reliable community ecosystem.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">🛡️</div>
+                <h3>Quality Assurance</h3>
+                <p>Project verification, milestone tracking, and quality checkpoints ensure successful project completion and maintain high standards across our platform.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">📚</div>
+                <h3>Learning Resources</h3>
+                <p>Access to tutorials, documentation, best practices, and mentorship opportunities to help students excel in their chosen projects and technologies.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">🔒</div>
+                <h3>Secure Platform</h3>
+                <p>Enterprise-grade security with encrypted communications, secure file storage, and privacy protection for all intellectual property and personal data.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-bg">
+        <div class="section-header">
+            <h2 style="color: white;">Get In Touch</h2>
+            <p style="color: rgba(255,255,255,0.9);">Ready to start your project collaboration journey? We're here to help!</p>
+        </div>
+        
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Let's Connect!</h3>
+                <p>Whether you're a student looking for exciting projects or a project owner seeking talented collaborators, we're here to support your journey. Reach out for questions, partnerships, or technical support.</p>
+                
+                <div style="margin-top: 2rem;">
+                    <h4 style="margin-bottom: 1rem;">Why Contact Us?</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.8rem; opacity: 0.9;">✨ Get personalized project recommendations</li>
+                        <li style="margin-bottom: 0.8rem; opacity: 0.9;">🤝 Explore partnership opportunities</li>
+                        <li style="margin-bottom: 0.8rem; opacity: 0.9;">💡 Discuss custom project requirements</li>
+                        <li style="margin-bottom: 0.8rem; opacity: 0.9;">🔧 Receive technical support and guidance</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <h3 style="color: #2c3e50; margin-bottom: 1.5rem; text-align: center;">Send Us a Message</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="role">I am a...</label>
+                        <select id="role" name="role" style="width: 100%; padding: 12px 15px; border: 2px solid #e1e8ed; border-radius: 8px; font-size: 1rem;">
+                            <option value="">Select your role</option>
+                            <option value="student">Student looking for projects</option>
+                            <option value="owner">Project owner seeking help</option>
+                            <option value="educator">Educator/Institution</option>
+                            <option value="partner">Potential partner</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" placeholder="Brief subject of your message">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" required placeholder="Tell us how we can help you. Include details about your project needs, skills, or any questions you have..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none;">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="section text-center" style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 80px 0;">
+        <div style="max-width: 800px; margin: 0 auto; padding: 0 2rem;">
+            <h2 style="font-size: 2.5rem; color: #2c3e50; margin-bottom: 1.5rem;">Ready to Start Your Journey?</h2>
+            <p style="font-size: 1.2rem; color: #666; margin-bottom: 3rem; line-height: 1.7;">Join thousands of students and project owners who are already building the future together. Your next breakthrough project is just one click away!</p>
+            
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3rem;">
+                <a href="#projects" class="btn" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 15px 30px;">
+                    🎓 Start as Student
+                </a>
+                <a href="#contact" class="btn" style="background: #2c3e50; color: white; padding: 15px 30px;">
+                    💼 Join as Project Owner
+                </a>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 3rem;">
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: bold; color: #667eea;">500+</div>
+                    <div style="color: #666;">Projects Completed</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: bold; color: #667eea;">1200+</div>
+                    <div style="color: #666;">Active Students</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: bold; color: #667eea;">98%</div>
+                    <div style="color: #666;">Success Rate</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: bold; color: #667eea;">50+</div>
+                    <div style="color: #666;">Technologies</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>Online Project Marketplace</h3>
+            <p>Empowering students and project owners to create, collaborate, and innovate together. Building the bridge between education and real-world application.</p>
+            
+            <div class="social-links">
+                <a href="#" class="social-link">f</a>
+                <a href="#" class="social-link">t</a>
+                <a href="#" class="social-link">in</a>
+                <a href="#" class="social-link">@</a>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 2rem; text-align: left;">
+                <div>
+                    <h4 style="margin-bottom: 1rem; color: #667eea;">For Students</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem; opacity: 0.8;"><a href="#" style="color: white; text-decoration: none;">Browse Projects</a></li>
+                        <li style="margin-bottom: 0.5rem; opacity: 0.8;"><a href="#" style="color: white; text-decoration: none;">Build Portfolio</a></li>
+                        <li style="margin-bottom: 0.5rem; opacity: 0.8;"><a href="#" style="color: white; text-decoration: none;">Learning Resources</a></li>
+                        <li style="margin-bottom: 0.5rem; opacity: 0.8;"><a href="#" style="color: white; text-decoration: none;">Success Stories</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 1rem; color: #667eea;">For Project Owners</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem; opacity: 0.8;"><a href="#" style="color: white; text-decoration: none;">Post Projects</a></li>
+                        <li style="margin-bottom: 0.5rem; opacity: 0.8;"><a href="#" style="color: white; text-decoration: none;">Find Talent</a></li>
+                        <li style="margin-bottom: 0.5rem; opacity: 0.8;"><a href="#" style="color: white; text-decoration: none;">Pricing</a></li>
+                        <li style="margin-bottom: 0.5rem; opacity: 0.8;"><a href="#" style="color: white; text-decoration: none;">Enterprise</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 1rem; color: #667eea;">Support</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem; opacity: 0.8;"><a href="#" style="color: white; text-decoration: none;">Help Center</a></li>
+                        <li style="margin-bottom: 0.5rem; opacity: 0.8;"><a href="#" style="color: white; text-decoration: none;">Contact Us</a></li>
+                        <li style="margin-bottom: 0.5rem; opacity: 0.8;"><a href="#" style="color: white; text-decoration: none;">Community</a></li>
+                        <li style="margin-bottom: 0.5rem; opacity: 0.8;"><a href="#" style="color: white; text-decoration: none;">API Docs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 1rem; color: #667eea;">Company</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem; opacity: 0.8;"><a href="#" style="color: white; text-decoration: none;">About Us</a></li>
+                        <li style="margin-bottom: 0.5rem; opacity: 0.8;"><a href="#" style="color: white; text-decoration: none;">Careers</a></li>
+                        <li style="margin-bottom: 0.5rem; opacity: 0.8;"><a href="#" style="color: white; text-decoration: none;">Privacy Policy</a></li>
+                        <li style="margin-bottom: 0.5rem; opacity: 0.8;"><a href="#" style="color: white; text-decoration: none;">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 2rem;">
+                <p style="opacity: 0.7; margin: 0;">&copy; 2025 Online Project Marketplace. All rights reserved. Built with ❤️ for students and innovators worldwide.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    
+    <!-- Authentication Modals -->
+    <!-- Login Modal -->
+    <div id="loginModal" class="auth-modal" style="display: none;">
+        <div class="modal-overlay">
+            <div class="modal-content auth-content">
+                <div class="modal-header">
+                    <h3>Welcome Back!</h3>
+                    <button class="modal-close" onclick="closeAuthModal('loginModal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="loginEmail">Email Address</label>
+                            <input type="email" id="loginEmail" required placeholder="your.email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" required placeholder="Enter your password">
+                        </div>
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="rememberMe">
+                                <span class="checkmark"></span>
+                                Remember me
+                            </label>
+                            <a href="#" onclick="showForgotPassword()" class="forgot-link">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="btn btn-primary auth-btn">Log In</button>
+                    </form>
+                    <div class="auth-divider">
+                        <span>or</span>
+                    </div>
+                    <div class="social-auth">
+                        <button class="btn btn-social btn-google">
+                            <span class="social-icon">🔍</span>
+                            Continue with Google
+                        </button>
+                        <button class="btn btn-social btn-github">
+                            <span class="social-icon">🐙</span>
+                            Continue with GitHub
+                        </button>
+                    </div>
+                    <div class="auth-footer">
+                        <p>Don't have an account? <a href="#" onclick="switchToSignup()">Sign up here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="auth-modal" style="display: none;">
+        <div class="modal-overlay">
+            <div class="modal-content auth-content">
+                <div class="modal-header">
+                    <h3>Join ProjectWorld</h3>
+                    <button class="modal-close" onclick="closeAuthModal('signupModal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="signupForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="signupName">Full Name</label>
+                            <input type="text" id="signupName" required placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="signupEmail">Email Address</label>
+                            <input type="email" id="signupEmail" required placeholder="your.email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="signupRole">I am a...</label>
+                            <select id="signupRole" required>
+                                <option value="">Select your role</option>
+                                <option value="student">Student looking for projects</option>
+                                <option value="owner">Project owner seeking help</option>
+                                <option value="both">Both (Student & Project Owner)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupPassword">Password</label>
+                            <input type="password" id="signupPassword" required placeholder="Create a strong password">
+                            <div class="password-strength" id="passwordStrength"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupConfirmPassword">Confirm Password</label>
+                            <input type="password" id="signupConfirmPassword" required placeholder="Confirm your password">
+                        </div>
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="agreeTerms" required>
+                                <span class="checkmark"></span>
+                                I agree to the <a href="#" onclick="showTerms()">Terms of Service</a> and <a href="#" onclick="showPrivacy()">Privacy Policy</a>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="newsletter">
+                                <span class="checkmark"></span>
+                                Subscribe to our newsletter for updates
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary auth-btn">Create Account</button>
+                    </form>
+                    <div class="auth-divider">
+                        <span>or</span>
+                    </div>
+                    <div class="social-auth">
+                        <button class="btn btn-social btn-google">
+                            <span class="social-icon">🔍</span>
+                            Sign up with Google
+                        </button>
+                        <button class="btn btn-social btn-github">
+                            <span class="social-icon">🐙</span>
+                            Sign up with GitHub
+                        </button>
+                    </div>
+                    <div class="auth-footer">
+                        <p>Already have an account? <a href="#" onclick="switchToLogin()">Log in here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Dashboard Modal -->
+    <div id="userDashboardModal" class="auth-modal" style="display: none;">
+        <div class="modal-overlay">
+            <div class="modal-content dashboard-content">
+                <div class="modal-header">
+                    <h3>My Dashboard</h3>
+                    <button class="modal-close" onclick="closeAuthModal('userDashboardModal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <div class="stat-number" id="applicationsCount">0</div>
+                            <div class="stat-label">Applications</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="projectsCount">0</div>
+                            <div class="stat-label">My Projects</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="downloadsCount">0</div>
+                            <div class="stat-label">Downloads</div>
+                        </div>
+                    </div>
+                    <div class="dashboard-sections">
+                        <div class="dashboard-section">
+                            <h4>Recent Applications</h4>
+                            <div class="application-list" id="recentApplications">
+                                <p class="empty-state">No applications yet. Start applying to projects!</p>
+                            </div>
+                        </div>
+                        <div class="dashboard-section">
+                            <h4>My Projects</h4>
+                            <div class="project-list" id="userProjects">
+                                <p class="empty-state">No projects yet. Create your first project!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Details Modal -->
+    <div id="projectDetailsModal" class="auth-modal" style="display: none;">
+        <div class="modal-overlay">
+            <div class="modal-content project-details-content">
+                <div class="modal-header">
+                    <h3 id="projectDetailsTitle">Project Details</h3>
+                    <button class="modal-close" onclick="closeProjectDetails()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="project-overview">
+                        <div class="project-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Category:</span>
+                                <span class="meta-value" id="projectCategory">Web Development</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Difficulty:</span>
+                                <span class="meta-value" id="projectDifficulty">🟡 Intermediate</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Duration:</span>
+                                <span class="meta-value" id="projectDuration">4-6 weeks</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Team Size:</span>
+                                <span class="meta-value" id="projectTeamSize">1-3 students</span>
+                            </div>
+                        </div>
+                        
+                        <div class="project-description-full" id="projectDescriptionFull">
+                            <h4>Project Overview</h4>
+                            <p>This comprehensive e-commerce dashboard project will teach you modern web development practices while building a real-world application. You'll work with React for the frontend, Node.js for the backend, and MongoDB for data storage.</p>
+                            
+                            <h4>What You'll Learn</h4>
+                            <ul>
+                                <li>React component architecture and state management</li>
+                                <li>RESTful API development with Express.js</li>
+                                <li>Database design and MongoDB integration</li>
+                                <li>Real-time data visualization with Chart.js</li>
+                                <li>User authentication and authorization</li>
+                                <li>Responsive design and mobile optimization</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="project-requirements">
+                        <h4>Requirements & Prerequisites</h4>
+                        <div class="requirements-grid">
+                            <div class="requirement-section">
+                                <h5>Technical Skills</h5>
+                                <ul id="technicalSkills">
+                                    <li>Basic knowledge of JavaScript/ES6</li>
+                                    <li>Understanding of HTML/CSS</li>
+                                    <li>Familiarity with React basics</li>
+                                    <li>Basic understanding of APIs</li>
+                                </ul>
+                            </div>
+                            <div class="requirement-section">
+                                <h5>Tools & Software</h5>
+                                <ul id="toolsSoftware">
+                                    <li>VS Code or similar code editor</li>
+                                    <li>Node.js (v14 or higher)</li>
+                                    <li>MongoDB Community Edition</li>
+                                    <li>Git for version control</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-features">
+                        <h4>Key Features to Implement</h4>
+                        <div class="features-grid" id="projectFeatures">
+                            <div class="feature-item">
+                                <span class="feature-icon">📊</span>
+                                <div>
+                                    <h5>Analytics Dashboard</h5>
+                                    <p>Real-time sales analytics and performance metrics</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">📦</span>
+                                <div>
+                                    <h5>Inventory Management</h5>
+                                    <p>Product catalog with stock tracking and alerts</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">👥</span>
+                                <div>
+                                    <h5>User Management</h5>
+                                    <p>Admin panel for user roles and permissions</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">📈</span>
+                                <div>
+                                    <h5>Reporting System</h5>
+                                    <p>Generate and export business reports</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-timeline">
+                        <h4>Project Timeline</h4>
+                        <div class="timeline" id="projectTimeline">
+                            <div class="timeline-item">
+                                <div class="timeline-marker">1</div>
+                                <div class="timeline-content">
+                                    <h5>Week 1-2: Setup & Planning</h5>
+                                    <p>Project setup, database design, and API planning</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker">2</div>
+                                <div class="timeline-content">
+                                    <h5>Week 3-4: Backend Development</h5>
+                                    <p>API development, database integration, and authentication</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker">3</div>
+                                <div class="timeline-content">
+                                    <h5>Week 5-6: Frontend Development</h5>
+                                    <p>React components, dashboard UI, and data visualization</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker">4</div>
+                                <div class="timeline-content">
+                                    <h5>Week 7-8: Testing & Deployment</h5>
+                                    <p>Testing, bug fixes, and deployment preparation</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-deliverables">
+                        <h4>Deliverables</h4>
+                        <div class="deliverables-list" id="projectDeliverables">
+                            <div class="deliverable-item">
+                                <span class="deliverable-icon">💻</span>
+                                <span>Fully functional e-commerce dashboard</span>
+                            </div>
+                            <div class="deliverable-item">
+                                <span class="deliverable-icon">📚</span>
+                                <span>Complete documentation and setup guide</span>
+                            </div>
+                            <div class="deliverable-item">
+                                <span class="deliverable-icon">🎥</span>
+                                <span>Demo video showcasing all features</span>
+                            </div>
+                            <div class="deliverable-item">
+                                <span class="deliverable-icon">📄</span>
+                                <span>Project report and learning outcomes</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-actions-details">
+                        <button class="btn btn-primary" onclick="applyToProject()">Apply for This Project</button>
+                        <button class="btn btn-download" onclick="downloadProjectCode('E-commerce Dashboard', 'Web Development')">Download Source Code</button>
+                        <button class="btn btn-secondary" onclick="shareProject()">Share Project</button>
+                        <button class="btn btn-collaborate" onclick="showCollaborationModal()">🤝 Find Team</button>
+                        <button class="btn btn-submit" onclick="showSubmissionModal()">📤 Submit Project</button>
+                        <button class="btn btn-certificate" onclick="showCertificateModal()">🏆 Get Certificate</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Collaboration Modal -->
+    <div id="collaborationModal" class="auth-modal" style="display: none;">
+        <div class="modal-overlay">
+            <div class="modal-content collaboration-content">
+                <div class="modal-header">
+                    <h3>🤝 Project Collaboration</h3>
+                    <button class="modal-close" onclick="closeCollaborationModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="collaboration-tabs">
+                        <button class="tab-btn active" onclick="switchTab('teams')">👥 Find Teams</button>
+                        <button class="tab-btn" onclick="switchTab('messages')">💬 Messages</button>
+                        <button class="tab-btn" onclick="switchTab('create')">➕ Create Team</button>
+                    </div>
+                    
+                    <!-- Teams Tab -->
+                    <div id="teams-tab" class="tab-content active">
+                        <div class="teams-section">
+                            <h4>Available Teams</h4>
+                            <div class="teams-grid" id="teamsGrid">
+                                <!-- Teams will be populated here -->
+                            </div>
+                        </div>
+                        
+                        <div class="team-requests-section">
+                            <h4>Team Requests</h4>
+                            <div class="requests-list" id="teamRequests">
+                                <!-- Team requests will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Messages Tab -->
+                    <div id="messages-tab" class="tab-content">
+                        <div class="messages-container">
+                            <div class="conversations-list" id="conversationsList">
+                                <!-- Conversations will be populated here -->
+                            </div>
+                            <div class="chat-window" id="chatWindow">
+                                <div class="chat-header">
+                                    <span id="chatTitle">Select a conversation</span>
+                                </div>
+                                <div class="chat-messages" id="chatMessages">
+                                    <!-- Messages will be populated here -->
+                                </div>
+                                <div class="chat-input">
+                                    <input type="text" id="messageInput" placeholder="Type your message..." onkeypress="handleMessageKeyPress(event)">
+                                    <button onclick="sendMessage()">📤</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Create Team Tab -->
+                    <div id="create-tab" class="tab-content">
+                        <div class="create-team-form">
+                            <h4>Create a New Team</h4>
+                            <form id="createTeamForm" onsubmit="createTeam(event)">
+                                <div class="form-group">
+                                    <label for="teamName">Team Name</label>
+                                    <input type="text" id="teamName" required placeholder="Enter team name">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="teamProject">Project</label>
+                                    <select id="teamProject" required>
+                                        <option value="">Select a project</option>
+                                        <option value="E-commerce Dashboard">E-commerce Dashboard</option>
+                                        <option value="Mobile App Development">Mobile App Development</option>
+                                        <option value="AI Chatbot">AI Chatbot</option>
+                                        <option value="Social Media Platform">Social Media Platform</option>
+                                        <option value="Task Management System">Task Management System</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="teamSize">Team Size</label>
+                                    <select id="teamSize" required>
+                                        <option value="">Select team size</option>
+                                        <option value="2">2 members</option>
+                                        <option value="3">3 members</option>
+                                        <option value="4">4 members</option>
+                                        <option value="5">5 members</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="teamDescription">Team Description</label>
+                                    <textarea id="teamDescription" rows="4" placeholder="Describe your team's goals and requirements..."></textarea>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="requiredSkills">Required Skills</label>
+                                    <div class="skills-input">
+                                        <input type="text" id="skillInput" placeholder="Add a skill (e.g., React, Python)">
+                                        <button type="button" onclick="addSkill()">+</button>
+                                    </div>
+                                    <div class="skills-tags" id="skillsTags">
+                                        <!-- Skills will be added here -->
+                                    </div>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">Create Team</button>
+                                    <button type="button" class="btn btn-secondary" onclick="closeCollaborationModal()">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certificate Generation Modal -->
+    <div id="certificateModal" class="auth-modal" style="display: none;">
+        <div class="modal-overlay">
+            <div class="modal-content certificate-content">
+                <div class="modal-header">
+                    <h3>🏆 Project Completion Certificate</h3>
+                    <button class="modal-close" onclick="closeCertificateModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="certificate-tabs">
+                        <button class="tab-btn active" onclick="switchCertificateTab('generate')">🎨 Generate Certificate</button>
+                        <button class="tab-btn" onclick="switchCertificateTab('my-certificates')">📜 My Certificates</button>
+                        <button class="tab-btn" onclick="switchCertificateTab('templates')">🎨 Templates</button>
+                    </div>
+                    
+                    <!-- Generate Certificate Tab -->
+                    <div id="generate-tab" class="tab-content active">
+                        <div class="certificate-form">
+                            <div class="form-section">
+                                <h4>Certificate Information</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="certificateName">Full Name</label>
+                                        <input type="text" id="certificateName" required placeholder="Enter your full name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="certificateProject">Project Name</label>
+                                        <select id="certificateProject" required onchange="loadProjectDetails()">
+                                            <option value="">Select completed project</option>
+                                            <option value="E-commerce Dashboard">E-commerce Dashboard</option>
+                                            <option value="Mobile App Development">Mobile App Development</option>
+                                            <option value="AI Chatbot">AI Chatbot</option>
+                                            <option value="Social Media Platform">Social Media Platform</option>
+                                            <option value="Task Management System">Task Management System</option>
+                                            <option value="Food Delivery App">Food Delivery App</option>
+                                            <option value="Stock Market Analyzer">Stock Market Analyzer</option>
+                                            <option value="Weather Station">Weather Station</option>
+                                            <option value="Image Recognition System">Image Recognition System</option>
+                                            <option value="E-learning Platform">E-learning Platform</option>
+                                            <option value="Language Learning App">Language Learning App</option>
+                                            <option value="Customer Segmentation">Customer Segmentation</option>
+                                            <option value="Smart Garden System">Smart Garden System</option>
+                                            <option value="Recommendation Engine">Recommendation Engine</option>
+                                            <option value="Real Estate Portal">Real Estate Portal</option>
+                                            <option value="Event Management App">Event Management App</option>
+                                            <option value="Fraud Detection System">Fraud Detection System</option>
+                                            <option value="Smart Parking System">Smart Parking System</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="certificateDate">Completion Date</label>
+                                        <input type="date" id="certificateDate" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="certificateScore">Project Score (Optional)</label>
+                                        <input type="number" id="certificateScore" min="0" max="100" placeholder="e.g., 95">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="certificateInstructor">Instructor/Mentor</label>
+                                    <input type="text" id="certificateInstructor" placeholder="Name of instructor or mentor">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="certificateSkills">Skills Acquired</label>
+                                    <textarea id="certificateSkills" rows="3" placeholder="List the key skills you developed through this project..."></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h4>Certificate Design</h4>
+                                <div class="template-selector">
+                                    <h5>Choose Template</h5>
+                                    <div class="template-options">
+                                        <div class="template-option active" onclick="selectTemplate('classic')">
+                                            <div class="template-preview classic-preview">
+                                                <div class="preview-content">
+                                                    <h6>Classic</h6>
+                                                    <p>Professional and elegant</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="template-option" onclick="selectTemplate('modern')">
+                                            <div class="template-preview modern-preview">
+                                                <div class="preview-content">
+                                                    <h6>Modern</h6>
+                                                    <p>Clean and contemporary</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="template-option" onclick="selectTemplate('creative')">
+                                            <div class="template-preview creative-preview">
+                                                <div class="preview-content">
+                                                    <h6>Creative</h6>
+                                                    <p>Colorful and dynamic</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="template-option" onclick="selectTemplate('minimal')">
+                                            <div class="template-preview minimal-preview">
+                                                <div class="preview-content">
+                                                    <h6>Minimal</h6>
+                                                    <p>Simple and clean</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="customization-options">
+                                    <h5>Customization</h5>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="certificateColor">Primary Color</label>
+                                            <input type="color" id="certificateColor" value="#667eea">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="certificateFont">Font Style</label>
+                                            <select id="certificateFont">
+                                                <option value="serif">Serif (Classic)</option>
+                                                <option value="sans-serif">Sans Serif (Modern)</option>
+                                                <option value="cursive">Cursive (Elegant)</option>
+                                                <option value="monospace">Monospace (Technical)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="certificateMessage">Personal Message (Optional)</label>
+                                        <textarea id="certificateMessage" rows="3" placeholder="Add a personal message or dedication..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h4>Certificate Preview</h4>
+                                <div class="certificate-preview-container">
+                                    <div class="certificate-preview" id="certificatePreview">
+                                        <!-- Certificate preview will be generated here -->
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button class="btn btn-primary" onclick="generateCertificate()">🏆 Generate Certificate</button>
+                                <button class="btn btn-secondary" onclick="downloadCertificate()">📥 Download PDF</button>
+                                <button class="btn btn-outline" onclick="shareCertificate()">📤 Share Certificate</button>
+                                <button class="btn btn-outline" onclick="closeCertificateModal()">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- My Certificates Tab -->
+                    <div id="my-certificates-tab" class="tab-content">
+                        <div class="certificates-list" id="certificatesList">
+                            <!-- User's certificates will be populated here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Templates Tab -->
+                    <div id="templates-tab" class="tab-content">
+                        <div class="templates-section">
+                            <h4>Certificate Templates</h4>
+                            <div class="templates-grid">
+                                <div class="template-card" onclick="previewTemplate('classic')">
+                                    <div class="template-preview-large classic-preview">
+                                        <div class="preview-content">
+                                            <h5>Classic Template</h5>
+                                            <p>Professional and elegant design with traditional styling</p>
+                                        </div>
+                                    </div>
+                                    <div class="template-info">
+                                        <h5>Classic</h5>
+                                        <p>Perfect for professional portfolios and academic achievements</p>
+                                    </div>
+                                </div>
+                                <div class="template-card" onclick="previewTemplate('modern')">
+                                    <div class="template-preview-large modern-preview">
+                                        <div class="preview-content">
+                                            <h5>Modern Template</h5>
+                                            <p>Clean and contemporary design with modern typography</p>
+                                        </div>
+                                    </div>
+                                    <div class="template-info">
+                                        <h5>Modern</h5>
+                                        <p>Ideal for tech projects and modern portfolios</p>
+                                    </div>
+                                </div>
+                                <div class="template-card" onclick="previewTemplate('creative')">
+                                    <div class="template-preview-large creative-preview">
+                                        <div class="preview-content">
+                                            <h5>Creative Template</h5>
+                                            <p>Colorful and dynamic design with artistic elements</p>
+                                        </div>
+                                    </div>
+                                    <div class="template-info">
+                                        <h5>Creative</h5>
+                                        <p>Great for design projects and creative portfolios</p>
+                                    </div>
+                                </div>
+                                <div class="template-card" onclick="previewTemplate('minimal')">
+                                    <div class="template-preview-large minimal-preview">
+                                        <div class="preview-content">
+                                            <h5>Minimal Template</h5>
+                                            <p>Simple and clean design with focus on content</p>
+                                        </div>
+                                    </div>
+                                    <div class="template-info">
+                                        <h5>Minimal</h5>
+                                        <p>Perfect for minimalist portfolios and clean presentations</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
